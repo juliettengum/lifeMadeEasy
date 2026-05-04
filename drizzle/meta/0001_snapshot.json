@@ -1,0 +1,963 @@
+{
+    "id":  "8532c413-8008-482f-aca3-729bb694f8df",
+    "prevId":  "c285c78d-48ca-4dce-8cde-67751668f355",
+    "version":  "7",
+    "dialect":  "postgresql",
+    "tables":  {
+                   "public.account":  {
+                                          "name":  "account",
+                                          "schema":  "",
+                                          "columns":  {
+                                                          "id":  {
+                                                                     "name":  "id",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  true,
+                                                                     "notNull":  true
+                                                                 },
+                                                          "account_id":  {
+                                                                             "name":  "account_id",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         },
+                                                          "provider_id":  {
+                                                                              "name":  "provider_id",
+                                                                              "type":  "text",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  true
+                                                                          },
+                                                          "user_id":  {
+                                                                          "name":  "user_id",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true
+                                                                      },
+                                                          "access_token":  {
+                                                                               "name":  "access_token",
+                                                                               "type":  "text",
+                                                                               "primaryKey":  false,
+                                                                               "notNull":  false
+                                                                           },
+                                                          "refresh_token":  {
+                                                                                "name":  "refresh_token",
+                                                                                "type":  "text",
+                                                                                "primaryKey":  false,
+                                                                                "notNull":  false
+                                                                            },
+                                                          "id_token":  {
+                                                                           "name":  "id_token",
+                                                                           "type":  "text",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  false
+                                                                       },
+                                                          "access_token_expires_at":  {
+                                                                                          "name":  "access_token_expires_at",
+                                                                                          "type":  "timestamp",
+                                                                                          "primaryKey":  false,
+                                                                                          "notNull":  false
+                                                                                      },
+                                                          "refresh_token_expires_at":  {
+                                                                                           "name":  "refresh_token_expires_at",
+                                                                                           "type":  "timestamp",
+                                                                                           "primaryKey":  false,
+                                                                                           "notNull":  false
+                                                                                       },
+                                                          "scope":  {
+                                                                        "name":  "scope",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false
+                                                                    },
+                                                          "password":  {
+                                                                           "name":  "password",
+                                                                           "type":  "text",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  false
+                                                                       },
+                                                          "created_at":  {
+                                                                             "name":  "created_at",
+                                                                             "type":  "timestamp",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true,
+                                                                             "default":  "now()"
+                                                                         },
+                                                          "updated_at":  {
+                                                                             "name":  "updated_at",
+                                                                             "type":  "timestamp",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         }
+                                                      },
+                                          "indexes":  {
+                                                          "account_userId_idx":  {
+                                                                                     "name":  "account_userId_idx",
+                                                                                     "columns":  [
+                                                                                                     {
+                                                                                                         "expression":  "user_id",
+                                                                                                         "isExpression":  false,
+                                                                                                         "asc":  true,
+                                                                                                         "nulls":  "last"
+                                                                                                     }
+                                                                                                 ],
+                                                                                     "isUnique":  false,
+                                                                                     "concurrently":  false,
+                                                                                     "method":  "btree",
+                                                                                     "with":  {
+
+                                                                                              }
+                                                                                 }
+                                                      },
+                                          "foreignKeys":  {
+                                                              "account_user_id_user_id_fk":  {
+                                                                                                 "name":  "account_user_id_user_id_fk",
+                                                                                                 "tableFrom":  "account",
+                                                                                                 "tableTo":  "user",
+                                                                                                 "columnsFrom":  [
+                                                                                                                     "user_id"
+                                                                                                                 ],
+                                                                                                 "columnsTo":  [
+                                                                                                                   "id"
+                                                                                                               ],
+                                                                                                 "onDelete":  "cascade",
+                                                                                                 "onUpdate":  "no action"
+                                                                                             }
+                                                          },
+                                          "compositePrimaryKeys":  {
+
+                                                                   },
+                                          "uniqueConstraints":  {
+
+                                                                },
+                                          "policies":  {
+
+                                                       },
+                                          "checkConstraints":  {
+
+                                                               },
+                                          "isRLSEnabled":  false
+                                      },
+                   "public.message":  {
+                                          "name":  "message",
+                                          "schema":  "",
+                                          "columns":  {
+                                                          "id":  {
+                                                                     "name":  "id",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  true,
+                                                                     "notNull":  true
+                                                                 },
+                                                          "sender_id":  {
+                                                                            "name":  "sender_id",
+                                                                            "type":  "text",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true
+                                                                        },
+                                                          "receiver_id":  {
+                                                                              "name":  "receiver_id",
+                                                                              "type":  "text",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  true
+                                                                          },
+                                                          "content":  {
+                                                                          "name":  "content",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true
+                                                                      },
+                                                          "timestamp":  {
+                                                                            "name":  "timestamp",
+                                                                            "type":  "timestamp",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "default":  "now()"
+                                                                        },
+                                                          "read_at":  {
+                                                                          "name":  "read_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false
+                                                                      },
+                                                          "reply_to_message_id":  {
+                                                                                      "name":  "reply_to_message_id",
+                                                                                      "type":  "text",
+                                                                                      "primaryKey":  false,
+                                                                                      "notNull":  false
+                                                                                  }
+                                                      },
+                                          "indexes":  {
+                                                          "message_sender_idx":  {
+                                                                                     "name":  "message_sender_idx",
+                                                                                     "columns":  [
+                                                                                                     {
+                                                                                                         "expression":  "sender_id",
+                                                                                                         "isExpression":  false,
+                                                                                                         "asc":  true,
+                                                                                                         "nulls":  "last"
+                                                                                                     }
+                                                                                                 ],
+                                                                                     "isUnique":  false,
+                                                                                     "concurrently":  false,
+                                                                                     "method":  "btree",
+                                                                                     "with":  {
+
+                                                                                              }
+                                                                                 },
+                                                          "message_receiver_idx":  {
+                                                                                       "name":  "message_receiver_idx",
+                                                                                       "columns":  [
+                                                                                                       {
+                                                                                                           "expression":  "receiver_id",
+                                                                                                           "isExpression":  false,
+                                                                                                           "asc":  true,
+                                                                                                           "nulls":  "last"
+                                                                                                       }
+                                                                                                   ],
+                                                                                       "isUnique":  false,
+                                                                                       "concurrently":  false,
+                                                                                       "method":  "btree",
+                                                                                       "with":  {
+
+                                                                                                }
+                                                                                   },
+                                                          "message_timestamp_idx":  {
+                                                                                        "name":  "message_timestamp_idx",
+                                                                                        "columns":  [
+                                                                                                        {
+                                                                                                            "expression":  "timestamp",
+                                                                                                            "isExpression":  false,
+                                                                                                            "asc":  true,
+                                                                                                            "nulls":  "last"
+                                                                                                        }
+                                                                                                    ],
+                                                                                        "isUnique":  false,
+                                                                                        "concurrently":  false,
+                                                                                        "method":  "btree",
+                                                                                        "with":  {
+
+                                                                                                 }
+                                                                                    }
+                                                      },
+                                          "foreignKeys":  {
+                                                              "message_sender_id_user_id_fk":  {
+                                                                                                   "name":  "message_sender_id_user_id_fk",
+                                                                                                   "tableFrom":  "message",
+                                                                                                   "tableTo":  "user",
+                                                                                                   "columnsFrom":  [
+                                                                                                                       "sender_id"
+                                                                                                                   ],
+                                                                                                   "columnsTo":  [
+                                                                                                                     "id"
+                                                                                                                 ],
+                                                                                                   "onDelete":  "cascade",
+                                                                                                   "onUpdate":  "no action"
+                                                                                               },
+                                                              "message_receiver_id_user_id_fk":  {
+                                                                                                     "name":  "message_receiver_id_user_id_fk",
+                                                                                                     "tableFrom":  "message",
+                                                                                                     "tableTo":  "user",
+                                                                                                     "columnsFrom":  [
+                                                                                                                         "receiver_id"
+                                                                                                                     ],
+                                                                                                     "columnsTo":  [
+                                                                                                                       "id"
+                                                                                                                   ],
+                                                                                                     "onDelete":  "cascade",
+                                                                                                     "onUpdate":  "no action"
+                                                                                                 },
+                                                              "message_reply_to_message_id_message_id_fk":  {
+                                                                                                                "name":  "message_reply_to_message_id_message_id_fk",
+                                                                                                                "tableFrom":  "message",
+                                                                                                                "tableTo":  "message",
+                                                                                                                "columnsFrom":  [
+                                                                                                                                    "reply_to_message_id"
+                                                                                                                                ],
+                                                                                                                "columnsTo":  [
+                                                                                                                                  "id"
+                                                                                                                              ],
+                                                                                                                "onDelete":  "set null",
+                                                                                                                "onUpdate":  "no action"
+                                                                                                            }
+                                                          },
+                                          "compositePrimaryKeys":  {
+
+                                                                   },
+                                          "uniqueConstraints":  {
+
+                                                                },
+                                          "policies":  {
+
+                                                       },
+                                          "checkConstraints":  {
+
+                                                               },
+                                          "isRLSEnabled":  false
+                                      },
+                   "public.profile":  {
+                                          "name":  "profile",
+                                          "schema":  "",
+                                          "columns":  {
+                                                          "id":  {
+                                                                     "name":  "id",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  true,
+                                                                     "notNull":  true
+                                                                 },
+                                                          "user_id":  {
+                                                                          "name":  "user_id",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true
+                                                                      },
+                                                          "skills":  {
+                                                                         "name":  "skills",
+                                                                         "type":  "text[]",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true
+                                                                     },
+                                                          "services":  {
+                                                                           "name":  "services",
+                                                                           "type":  "text[]",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  true
+                                                                       },
+                                                          "availability":  {
+                                                                               "name":  "availability",
+                                                                               "type":  "text",
+                                                                               "primaryKey":  false,
+                                                                               "notNull":  true
+                                                                           },
+                                                          "bio":  {
+                                                                      "name":  "bio",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true
+                                                                  },
+                                                          "rating":  {
+                                                                         "name":  "rating",
+                                                                         "type":  "numeric(3, 2)",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "default":  "\u00270\u0027"
+                                                                     },
+                                                          "created_at":  {
+                                                                             "name":  "created_at",
+                                                                             "type":  "timestamp",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true,
+                                                                             "default":  "now()"
+                                                                         },
+                                                          "updated_at":  {
+                                                                             "name":  "updated_at",
+                                                                             "type":  "timestamp",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true,
+                                                                             "default":  "now()"
+                                                                         }
+                                                      },
+                                          "indexes":  {
+                                                          "profile_userId_idx":  {
+                                                                                     "name":  "profile_userId_idx",
+                                                                                     "columns":  [
+                                                                                                     {
+                                                                                                         "expression":  "user_id",
+                                                                                                         "isExpression":  false,
+                                                                                                         "asc":  true,
+                                                                                                         "nulls":  "last"
+                                                                                                     }
+                                                                                                 ],
+                                                                                     "isUnique":  false,
+                                                                                     "concurrently":  false,
+                                                                                     "method":  "btree",
+                                                                                     "with":  {
+
+                                                                                              }
+                                                                                 }
+                                                      },
+                                          "foreignKeys":  {
+                                                              "profile_user_id_user_id_fk":  {
+                                                                                                 "name":  "profile_user_id_user_id_fk",
+                                                                                                 "tableFrom":  "profile",
+                                                                                                 "tableTo":  "user",
+                                                                                                 "columnsFrom":  [
+                                                                                                                     "user_id"
+                                                                                                                 ],
+                                                                                                 "columnsTo":  [
+                                                                                                                   "id"
+                                                                                                               ],
+                                                                                                 "onDelete":  "cascade",
+                                                                                                 "onUpdate":  "no action"
+                                                                                             }
+                                                          },
+                                          "compositePrimaryKeys":  {
+
+                                                                   },
+                                          "uniqueConstraints":  {
+                                                                    "profile_user_id_unique":  {
+                                                                                                   "name":  "profile_user_id_unique",
+                                                                                                   "nullsNotDistinct":  false,
+                                                                                                   "columns":  [
+                                                                                                                   "user_id"
+                                                                                                               ]
+                                                                                               }
+                                                                },
+                                          "policies":  {
+
+                                                       },
+                                          "checkConstraints":  {
+
+                                                               },
+                                          "isRLSEnabled":  false
+                                      },
+                   "public.request":  {
+                                          "name":  "request",
+                                          "schema":  "",
+                                          "columns":  {
+                                                          "id":  {
+                                                                     "name":  "id",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  true,
+                                                                     "notNull":  true
+                                                                 },
+                                                          "sender_id":  {
+                                                                            "name":  "sender_id",
+                                                                            "type":  "text",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true
+                                                                        },
+                                                          "receiver_id":  {
+                                                                              "name":  "receiver_id",
+                                                                              "type":  "text",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  true
+                                                                          },
+                                                          "type":  {
+                                                                       "name":  "type",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true
+                                                                   },
+                                                          "note":  {
+                                                                       "name":  "note",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true
+                                                                   },
+                                                          "status":  {
+                                                                         "name":  "status",
+                                                                         "type":  "request_status",
+                                                                         "typeSchema":  "public",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "default":  "\u0027pending\u0027"
+                                                                     },
+                                                          "timestamp":  {
+                                                                            "name":  "timestamp",
+                                                                            "type":  "timestamp",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "default":  "now()"
+                                                                        }
+                                                      },
+                                          "indexes":  {
+                                                          "request_sender_idx":  {
+                                                                                     "name":  "request_sender_idx",
+                                                                                     "columns":  [
+                                                                                                     {
+                                                                                                         "expression":  "sender_id",
+                                                                                                         "isExpression":  false,
+                                                                                                         "asc":  true,
+                                                                                                         "nulls":  "last"
+                                                                                                     }
+                                                                                                 ],
+                                                                                     "isUnique":  false,
+                                                                                     "concurrently":  false,
+                                                                                     "method":  "btree",
+                                                                                     "with":  {
+
+                                                                                              }
+                                                                                 },
+                                                          "request_receiver_idx":  {
+                                                                                       "name":  "request_receiver_idx",
+                                                                                       "columns":  [
+                                                                                                       {
+                                                                                                           "expression":  "receiver_id",
+                                                                                                           "isExpression":  false,
+                                                                                                           "asc":  true,
+                                                                                                           "nulls":  "last"
+                                                                                                       }
+                                                                                                   ],
+                                                                                       "isUnique":  false,
+                                                                                       "concurrently":  false,
+                                                                                       "method":  "btree",
+                                                                                       "with":  {
+
+                                                                                                }
+                                                                                   }
+                                                      },
+                                          "foreignKeys":  {
+                                                              "request_sender_id_user_id_fk":  {
+                                                                                                   "name":  "request_sender_id_user_id_fk",
+                                                                                                   "tableFrom":  "request",
+                                                                                                   "tableTo":  "user",
+                                                                                                   "columnsFrom":  [
+                                                                                                                       "sender_id"
+                                                                                                                   ],
+                                                                                                   "columnsTo":  [
+                                                                                                                     "id"
+                                                                                                                 ],
+                                                                                                   "onDelete":  "cascade",
+                                                                                                   "onUpdate":  "no action"
+                                                                                               },
+                                                              "request_receiver_id_user_id_fk":  {
+                                                                                                     "name":  "request_receiver_id_user_id_fk",
+                                                                                                     "tableFrom":  "request",
+                                                                                                     "tableTo":  "user",
+                                                                                                     "columnsFrom":  [
+                                                                                                                         "receiver_id"
+                                                                                                                     ],
+                                                                                                     "columnsTo":  [
+                                                                                                                       "id"
+                                                                                                                   ],
+                                                                                                     "onDelete":  "cascade",
+                                                                                                     "onUpdate":  "no action"
+                                                                                                 }
+                                                          },
+                                          "compositePrimaryKeys":  {
+
+                                                                   },
+                                          "uniqueConstraints":  {
+
+                                                                },
+                                          "policies":  {
+
+                                                       },
+                                          "checkConstraints":  {
+
+                                                               },
+                                          "isRLSEnabled":  false
+                                      },
+                   "public.review":  {
+                                         "name":  "review",
+                                         "schema":  "",
+                                         "columns":  {
+                                                         "id":  {
+                                                                    "name":  "id",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  true,
+                                                                    "notNull":  true
+                                                                },
+                                                         "profile_id":  {
+                                                                            "name":  "profile_id",
+                                                                            "type":  "text",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true
+                                                                        },
+                                                         "reviewer_id":  {
+                                                                             "name":  "reviewer_id",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         },
+                                                         "comment":  {
+                                                                         "name":  "comment",
+                                                                         "type":  "text",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true
+                                                                     },
+                                                         "rating":  {
+                                                                        "name":  "rating",
+                                                                        "type":  "integer",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true
+                                                                    },
+                                                         "created_at":  {
+                                                                            "name":  "created_at",
+                                                                            "type":  "timestamp",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "default":  "now()"
+                                                                        }
+                                                     },
+                                         "indexes":  {
+                                                         "review_profile_idx":  {
+                                                                                    "name":  "review_profile_idx",
+                                                                                    "columns":  [
+                                                                                                    {
+                                                                                                        "expression":  "profile_id",
+                                                                                                        "isExpression":  false,
+                                                                                                        "asc":  true,
+                                                                                                        "nulls":  "last"
+                                                                                                    }
+                                                                                                ],
+                                                                                    "isUnique":  false,
+                                                                                    "concurrently":  false,
+                                                                                    "method":  "btree",
+                                                                                    "with":  {
+
+                                                                                             }
+                                                                                },
+                                                         "review_reviewer_idx":  {
+                                                                                     "name":  "review_reviewer_idx",
+                                                                                     "columns":  [
+                                                                                                     {
+                                                                                                         "expression":  "reviewer_id",
+                                                                                                         "isExpression":  false,
+                                                                                                         "asc":  true,
+                                                                                                         "nulls":  "last"
+                                                                                                     }
+                                                                                                 ],
+                                                                                     "isUnique":  false,
+                                                                                     "concurrently":  false,
+                                                                                     "method":  "btree",
+                                                                                     "with":  {
+
+                                                                                              }
+                                                                                 }
+                                                     },
+                                         "foreignKeys":  {
+                                                             "review_profile_id_profile_id_fk":  {
+                                                                                                     "name":  "review_profile_id_profile_id_fk",
+                                                                                                     "tableFrom":  "review",
+                                                                                                     "tableTo":  "profile",
+                                                                                                     "columnsFrom":  [
+                                                                                                                         "profile_id"
+                                                                                                                     ],
+                                                                                                     "columnsTo":  [
+                                                                                                                       "id"
+                                                                                                                   ],
+                                                                                                     "onDelete":  "cascade",
+                                                                                                     "onUpdate":  "no action"
+                                                                                                 },
+                                                             "review_reviewer_id_user_id_fk":  {
+                                                                                                   "name":  "review_reviewer_id_user_id_fk",
+                                                                                                   "tableFrom":  "review",
+                                                                                                   "tableTo":  "user",
+                                                                                                   "columnsFrom":  [
+                                                                                                                       "reviewer_id"
+                                                                                                                   ],
+                                                                                                   "columnsTo":  [
+                                                                                                                     "id"
+                                                                                                                 ],
+                                                                                                   "onDelete":  "cascade",
+                                                                                                   "onUpdate":  "no action"
+                                                                                               }
+                                                         },
+                                         "compositePrimaryKeys":  {
+
+                                                                  },
+                                         "uniqueConstraints":  {
+
+                                                               },
+                                         "policies":  {
+
+                                                      },
+                                         "checkConstraints":  {
+                                                                  "review_rating_range":  {
+                                                                                              "name":  "review_rating_range",
+                                                                                              "value":  "\"review\".\"rating\" BETWEEN 1 AND 5"
+                                                                                          }
+                                                              },
+                                         "isRLSEnabled":  false
+                                     },
+                   "public.session":  {
+                                          "name":  "session",
+                                          "schema":  "",
+                                          "columns":  {
+                                                          "id":  {
+                                                                     "name":  "id",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  true,
+                                                                     "notNull":  true
+                                                                 },
+                                                          "expires_at":  {
+                                                                             "name":  "expires_at",
+                                                                             "type":  "timestamp",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         },
+                                                          "token":  {
+                                                                        "name":  "token",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true
+                                                                    },
+                                                          "created_at":  {
+                                                                             "name":  "created_at",
+                                                                             "type":  "timestamp",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true,
+                                                                             "default":  "now()"
+                                                                         },
+                                                          "updated_at":  {
+                                                                             "name":  "updated_at",
+                                                                             "type":  "timestamp",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         },
+                                                          "ip_address":  {
+                                                                             "name":  "ip_address",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  false
+                                                                         },
+                                                          "user_agent":  {
+                                                                             "name":  "user_agent",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  false
+                                                                         },
+                                                          "user_id":  {
+                                                                          "name":  "user_id",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true
+                                                                      }
+                                                      },
+                                          "indexes":  {
+                                                          "session_userId_idx":  {
+                                                                                     "name":  "session_userId_idx",
+                                                                                     "columns":  [
+                                                                                                     {
+                                                                                                         "expression":  "user_id",
+                                                                                                         "isExpression":  false,
+                                                                                                         "asc":  true,
+                                                                                                         "nulls":  "last"
+                                                                                                     }
+                                                                                                 ],
+                                                                                     "isUnique":  false,
+                                                                                     "concurrently":  false,
+                                                                                     "method":  "btree",
+                                                                                     "with":  {
+
+                                                                                              }
+                                                                                 }
+                                                      },
+                                          "foreignKeys":  {
+                                                              "session_user_id_user_id_fk":  {
+                                                                                                 "name":  "session_user_id_user_id_fk",
+                                                                                                 "tableFrom":  "session",
+                                                                                                 "tableTo":  "user",
+                                                                                                 "columnsFrom":  [
+                                                                                                                     "user_id"
+                                                                                                                 ],
+                                                                                                 "columnsTo":  [
+                                                                                                                   "id"
+                                                                                                               ],
+                                                                                                 "onDelete":  "cascade",
+                                                                                                 "onUpdate":  "no action"
+                                                                                             }
+                                                          },
+                                          "compositePrimaryKeys":  {
+
+                                                                   },
+                                          "uniqueConstraints":  {
+                                                                    "session_token_unique":  {
+                                                                                                 "name":  "session_token_unique",
+                                                                                                 "nullsNotDistinct":  false,
+                                                                                                 "columns":  [
+                                                                                                                 "token"
+                                                                                                             ]
+                                                                                             }
+                                                                },
+                                          "policies":  {
+
+                                                       },
+                                          "checkConstraints":  {
+
+                                                               },
+                                          "isRLSEnabled":  false
+                                      },
+                   "public.user":  {
+                                       "name":  "user",
+                                       "schema":  "",
+                                       "columns":  {
+                                                       "id":  {
+                                                                  "name":  "id",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  true,
+                                                                  "notNull":  true
+                                                              },
+                                                       "name":  {
+                                                                    "name":  "name",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true
+                                                                },
+                                                       "email":  {
+                                                                     "name":  "email",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  true
+                                                                 },
+                                                       "email_verified":  {
+                                                                              "name":  "email_verified",
+                                                                              "type":  "boolean",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  true,
+                                                                              "default":  false
+                                                                          },
+                                                       "image":  {
+                                                                     "name":  "image",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  false
+                                                                 },
+                                                       "created_at":  {
+                                                                          "name":  "created_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "default":  "now()"
+                                                                      },
+                                                       "updated_at":  {
+                                                                          "name":  "updated_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "default":  "now()"
+                                                                      }
+                                                   },
+                                       "indexes":  {
+
+                                                   },
+                                       "foreignKeys":  {
+
+                                                       },
+                                       "compositePrimaryKeys":  {
+
+                                                                },
+                                       "uniqueConstraints":  {
+                                                                 "user_email_unique":  {
+                                                                                           "name":  "user_email_unique",
+                                                                                           "nullsNotDistinct":  false,
+                                                                                           "columns":  [
+                                                                                                           "email"
+                                                                                                       ]
+                                                                                       }
+                                                             },
+                                       "policies":  {
+
+                                                    },
+                                       "checkConstraints":  {
+
+                                                            },
+                                       "isRLSEnabled":  false
+                                   },
+                   "public.verification":  {
+                                               "name":  "verification",
+                                               "schema":  "",
+                                               "columns":  {
+                                                               "id":  {
+                                                                          "name":  "id",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  true,
+                                                                          "notNull":  true
+                                                                      },
+                                                               "identifier":  {
+                                                                                  "name":  "identifier",
+                                                                                  "type":  "text",
+                                                                                  "primaryKey":  false,
+                                                                                  "notNull":  true
+                                                                              },
+                                                               "value":  {
+                                                                             "name":  "value",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         },
+                                                               "expires_at":  {
+                                                                                  "name":  "expires_at",
+                                                                                  "type":  "timestamp",
+                                                                                  "primaryKey":  false,
+                                                                                  "notNull":  true
+                                                                              },
+                                                               "created_at":  {
+                                                                                  "name":  "created_at",
+                                                                                  "type":  "timestamp",
+                                                                                  "primaryKey":  false,
+                                                                                  "notNull":  true,
+                                                                                  "default":  "now()"
+                                                                              },
+                                                               "updated_at":  {
+                                                                                  "name":  "updated_at",
+                                                                                  "type":  "timestamp",
+                                                                                  "primaryKey":  false,
+                                                                                  "notNull":  true,
+                                                                                  "default":  "now()"
+                                                                              }
+                                                           },
+                                               "indexes":  {
+                                                               "verification_identifier_idx":  {
+                                                                                                   "name":  "verification_identifier_idx",
+                                                                                                   "columns":  [
+                                                                                                                   {
+                                                                                                                       "expression":  "identifier",
+                                                                                                                       "isExpression":  false,
+                                                                                                                       "asc":  true,
+                                                                                                                       "nulls":  "last"
+                                                                                                                   }
+                                                                                                               ],
+                                                                                                   "isUnique":  false,
+                                                                                                   "concurrently":  false,
+                                                                                                   "method":  "btree",
+                                                                                                   "with":  {
+
+                                                                                                            }
+                                                                                               }
+                                                           },
+                                               "foreignKeys":  {
+
+                                                               },
+                                               "compositePrimaryKeys":  {
+
+                                                                        },
+                                               "uniqueConstraints":  {
+
+                                                                     },
+                                               "policies":  {
+
+                                                            },
+                                               "checkConstraints":  {
+
+                                                                    },
+                                               "isRLSEnabled":  false
+                                           }
+               },
+    "enums":  {
+                  "public.request_status":  {
+                                                "name":  "request_status",
+                                                "schema":  "public",
+                                                "values":  [
+                                                               "pending",
+                                                               "accepted",
+                                                               "declined"
+                                                           ]
+                                            }
+              },
+    "schemas":  {
+
+                },
+    "sequences":  {
+
+                  },
+    "roles":  {
+
+              },
+    "policies":  {
+
+                 },
+    "views":  {
+
+              },
+    "_meta":  {
+                  "columns":  {
+
+                              },
+                  "schemas":  {
+
+                              },
+                  "tables":  {
+
+                             }
+              }
+}
