@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TagInput } from '@/components/ui/tag-input'
 
 import type { ProfileValues } from '@/lib/profile-schemas'
@@ -39,20 +40,48 @@ const NeedAvailabilityStep = () => {
 
       <FormField
         control={control}
-        name='availability'
+        name='paymentPreference'
         render={({ field }) => (
           <FormItem className='space-y-1'>
-            <FormLabel>Availability</FormLabel>
+            <FormLabel>Payment or trade preference</FormLabel>
+            <FormControl>
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger className='bg-background w-full'>
+                  <SelectValue placeholder='Choose a preference' />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value='either'>Either paid help or trade</SelectItem>
+                  <SelectItem value='paid'>I am willing to pay</SelectItem>
+                  <SelectItem value='trade'>I prefer to trade services</SelectItem>
+                </SelectContent>
+              </Select>
+            </FormControl>
+            <FormDescription>
+              This helps people understand what kind of request you are likely to send.
+            </FormDescription>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={control}
+        name='budgetNote'
+        render={({ field }) => (
+          <FormItem className='space-y-1'>
+            <FormLabel>Budget or request note</FormLabel>
             <FormControl>
               <Input
                 type='text'
-                placeholder='e.g. Weekday evenings, Weekends, Flexible'
+                placeholder='e.g. Around $50, flexible, or open to a trade'
                 className='bg-background'
-                {...field}
+                value={field.value ?? ''}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
               />
             </FormControl>
             <FormDescription>
-              When you&apos;re generally free to take on work or collaborate.
+              Optional. You can keep this broad and discuss details later.
             </FormDescription>
             <FormMessage />
           </FormItem>

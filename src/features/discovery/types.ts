@@ -37,8 +37,11 @@ export type DiscoveryProfile = {
   userId: string
   name: string
   image: string | null
+  intent: string
   skills: string[]
   services: string[]
+  paymentPreference: string
+  budgetNote: string | null
   availability: string
   bio: string
   rating: number

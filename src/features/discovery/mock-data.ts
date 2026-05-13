@@ -76,8 +76,11 @@ export const mockProfiles: ProfileRow[] = [
   {
     id: 'profile_alex',
     userId: 'user_alex',
+    intent: 'both',
     skills: ['Figma', 'UI Design', 'Prototyping', 'Design Systems'],
     services: ['Brand identity', 'Landing page copy'],
+    paymentPreference: 'either',
+    budgetNote: null,
     availability: 'Weekdays, 9am–5pm GMT',
     bio: 'Product designer focused on SaaS dashboards and design systems. Happy to trade a design crit for solid landing-page copy.',
     rating: '4.80',
@@ -87,8 +90,11 @@ export const mockProfiles: ProfileRow[] = [
   {
     id: 'profile_priya',
     userId: 'user_priya',
+    intent: 'both',
     skills: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     services: ['Logo design', 'Illustration'],
+    paymentPreference: 'either',
+    budgetNote: null,
     availability: 'Evenings & weekends, IST',
     bio: 'Full-stack engineer — 6 years shipping React + Node apps. Looking for a designer to help with a personal app I am building.',
     rating: '4.90',
@@ -98,8 +104,11 @@ export const mockProfiles: ProfileRow[] = [
   {
     id: 'profile_samuel',
     userId: 'user_samuel',
+    intent: 'both',
     skills: ['Copywriting', 'Editing', 'SEO', 'Long-form writing'],
     services: ['Illustration', 'Podcast editing'],
+    paymentPreference: 'either',
+    budgetNote: null,
     availability: 'Weekends',
     bio: 'Freelance writer and editor. I turn messy drafts into clean, scannable copy. Trading editing work for illustration help on a zine.',
     rating: '4.60',
@@ -109,8 +118,11 @@ export const mockProfiles: ProfileRow[] = [
   {
     id: 'profile_lucia',
     userId: 'user_lucia',
+    intent: 'both',
     skills: ['Paid Ads', 'Growth', 'Analytics', 'Email marketing'],
     services: ['Web development', 'Landing page builds'],
+    paymentPreference: 'either',
+    budgetNote: null,
     availability: 'Flexible, CET',
     bio: 'Growth marketer who has scaled paid acquisition for 3 early-stage startups. Need a dev to help wire up a simple marketing site.',
     rating: '4.70',
@@ -120,8 +132,11 @@ export const mockProfiles: ProfileRow[] = [
   {
     id: 'profile_daniel',
     userId: 'user_daniel',
+    intent: 'both',
     skills: ['Strategy', 'Operations', 'Finance modeling', 'Pitch decks'],
     services: ['Brand identity', 'Deck design'],
+    paymentPreference: 'either',
+    budgetNote: null,
     availability: 'Mornings, EST',
     bio: 'Ex-consultant now helping founders tighten their pitch and ops. Would love a designer to level up my own deck in return.',
     rating: '4.50',
@@ -131,8 +146,11 @@ export const mockProfiles: ProfileRow[] = [
   {
     id: 'profile_amara',
     userId: 'user_amara',
+    intent: 'both',
     skills: ['Portrait photography', 'Product photography', 'Photo editing'],
     services: ['Social media templates', 'Brand identity'],
+    paymentPreference: 'either',
+    budgetNote: null,
     availability: 'Weekends, WAT',
     bio: 'Lagos-based photographer. Portraits and product shoots. Looking for a designer to help with branded social templates.',
     rating: '5.00',
@@ -142,8 +160,11 @@ export const mockProfiles: ProfileRow[] = [
   {
     id: 'profile_jonas',
     userId: 'user_jonas',
+    intent: 'both',
     skills: ['Mixing', 'Sound design', 'Mastering', 'Podcast production'],
     services: ['Podcast intro writing', 'Social copy'],
+    paymentPreference: 'either',
+    budgetNote: null,
     availability: 'Weeknights, CET',
     bio: 'Audio engineer — I mix indie podcasts and short films. Trading mixing sessions for help writing punchy episode intros.',
     rating: '4.40',
@@ -151,4 +172,3 @@ export const mockProfiles: ProfileRow[] = [
     updatedAt: t('2026-04-16T21:10:00Z'),
   },
 ]
-

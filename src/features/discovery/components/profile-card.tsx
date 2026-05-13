@@ -31,6 +31,13 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
   const visibleSkills = profile.skills.slice(0, MAX_VISIBLE_SKILLS)
   const extraSkills = profile.skills.length - visibleSkills.length
   const visibleServices = profile.services.slice(0, MAX_VISIBLE_SERVICES)
+  const isRequester = profile.intent === 'need'
+  const paymentLabel =
+    profile.paymentPreference === 'paid'
+      ? 'Willing to pay'
+      : profile.paymentPreference === 'trade'
+        ? 'Open to trade'
+        : 'Pay or trade'
 
   return (
     <Link
@@ -65,11 +72,17 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
               Offers
             </div>
             <div className='flex flex-wrap gap-1.5'>
-              {visibleSkills.map(skill => (
-                <Badge key={skill} variant='secondary' className='h-5 rounded-md px-2 text-[11px] font-normal'>
-                  {skill}
+              {visibleSkills.length > 0 ? (
+                visibleSkills.map(skill => (
+                  <Badge key={skill} variant='secondary' className='h-5 rounded-md px-2 text-[11px] font-normal'>
+                    {skill}
+                  </Badge>
+                ))
+              ) : (
+                <Badge variant='outline' className='h-5 rounded-md px-2 text-[11px] font-normal'>
+                  Requester
                 </Badge>
-              ))}
+              )}
               {extraSkills > 0 && (
                 <Badge variant='outline' className='h-5 rounded-md px-2 text-[11px] font-normal'>
                   +{extraSkills}
@@ -81,10 +94,10 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
           <div className='space-y-2 rounded-lg border bg-background/45 p-3'>
             <div className='flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground'>
               <SearchIcon className='size-3.5 text-primary' />
-              Looking for
+              {isRequester ? paymentLabel : 'Looking for'}
             </div>
             <p className='line-clamp-1 text-xs text-foreground/85'>
-              {visibleServices.join(', ')}
+              {visibleServices.length > 0 ? visibleServices.join(', ') : 'Open to requests'}
             </p>
           </div>
         </CardContent>

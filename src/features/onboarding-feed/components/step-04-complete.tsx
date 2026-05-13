@@ -9,6 +9,14 @@ import type { ProfileValues } from '@/lib/profile-schemas'
 const CompleteStep = () => {
   const { watch } = useFormContext<ProfileValues>()
   const values = watch()
+  const intentLabel =
+    values.intent === 'offer' ? 'Offer services' : values.intent === 'need' ? 'Need help' : 'Offer and need help'
+  const paymentLabel =
+    values.paymentPreference === 'paid'
+      ? 'Willing to pay'
+      : values.paymentPreference === 'trade'
+        ? 'Prefers trade'
+        : 'Paid help or trade'
 
   return (
     <div className='relative flex flex-col gap-6'>
@@ -28,6 +36,16 @@ const CompleteStep = () => {
         <div className='flex w-full flex-col gap-5 p-2'>
           <div className='flex flex-col gap-2'>
             <span className='text-xs font-medium tracking-wide uppercase'>
+              Joining to
+            </span>
+            <p className='text-foreground text-sm leading-relaxed break-words'>
+              {intentLabel}
+            </p>
+          </div>
+
+          {(values.intent === 'offer' || values.intent === 'both') && (
+            <div className='flex flex-col gap-2'>
+            <span className='text-xs font-medium tracking-wide uppercase'>
               Skills you offer
             </span>
             {values.skills.length > 0 ? (
@@ -42,8 +60,10 @@ const CompleteStep = () => {
               <p className='text-sm italic'>None added yet</p>
             )}
           </div>
+          )}
 
-          <div className='flex flex-col gap-2'>
+          {(values.intent === 'need' || values.intent === 'both') && (
+            <div className='flex flex-col gap-2'>
             <span className='text-xs font-medium tracking-wide uppercase'>
               Services you need
             </span>
@@ -59,6 +79,19 @@ const CompleteStep = () => {
               <p className='text-sm italic'>None added yet</p>
             )}
           </div>
+          )}
+
+          {(values.intent === 'need' || values.intent === 'both') && (
+            <div className='flex flex-col gap-1'>
+              <span className='text-xs font-medium tracking-wide uppercase'>
+                Payment preference
+              </span>
+              <p className='text-foreground text-sm leading-relaxed break-words'>
+                {paymentLabel}
+                {values.budgetNote ? ` - ${values.budgetNote}` : ''}
+              </p>
+            </div>
+          )}
 
           <div className='flex flex-col gap-1'>
             <span className='text-xs font-medium tracking-wide uppercase'>

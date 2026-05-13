@@ -110,8 +110,11 @@ export const profile = pgTable(
       .notNull()
       .unique()
       .references(() => user.id, { onDelete: "cascade" }),
+    intent: text("intent").default("both").notNull(),
     skills: text("skills").array().notNull(),
     services: text("services").array().notNull(),
+    paymentPreference: text("payment_preference").default("either").notNull(),
+    budgetNote: text("budget_note"),
     availability: text("availability").notNull(),
     bio: text("bio").notNull(),
     rating: numeric("rating", { precision: 3, scale: 2 }).default("0").notNull(),

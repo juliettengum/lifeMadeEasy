@@ -8,8 +8,11 @@ export default async function ProfileEditPage() {
     <ProfileEditForm
       profileId={profile.id}
       initialValues={{
+        intent: profile.intent as 'offer' | 'need' | 'both',
         skills: profile.skills,
         services: profile.services,
+        paymentPreference: profile.paymentPreference as 'trade' | 'paid' | 'either',
+        budgetNote: profile.budgetNote ?? '',
         availability: profile.availability,
         bio: profile.bio,
       }}

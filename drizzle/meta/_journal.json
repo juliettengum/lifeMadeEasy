@@ -15,6 +15,13 @@
       "when": 1777416474562,
       "tag": "0001_sync_current_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1778677200000,
+      "tag": "0002_add_profile_intent",
+      "breakpoints": true
     }
   ]
 }

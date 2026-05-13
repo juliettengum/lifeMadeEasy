@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import * as Stepperize from '@stepperize/react'
 import { ChevronLeftIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useForm, type FieldPath } from 'react-hook-form'
+import { useForm, useWatch, type FieldPath } from 'react-hook-form'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -16,8 +16,9 @@ import { Form } from '@/components/ui/form'
 import { cn } from '@/lib/utils'
 
 import FormError from '@/components/auth/form-error'
-import { profileSchema, type ProfileValues } from '@/lib/profile-schemas'
+import { profileSchema, type ProfileIntent, type ProfileValues } from '@/lib/profile-schemas'
 
+import IntentStep from '@/features/onboarding-feed/components/step-00-intent'
 import OfferStep from '@/features/onboarding-feed/components/step-01-offer'
 import NeedAvailabilityStep from '@/features/onboarding-feed/components/step-02-need-availability'
 import BioStep from '@/features/onboarding-feed/components/step-03-bio'
@@ -25,14 +26,19 @@ import CompleteStep from '@/features/onboarding-feed/components/step-04-complete
 
 const { useStepper } = Stepperize.defineStepper(
   {
+    id: 'onboarding-intent',
+    title: 'What brings you here?',
+    description: 'Set up only the parts of your profile that match what you need right now.'
+  },
+  {
     id: 'onboarding-offer',
-    title: 'What skills do you offer?',
-    description: 'Tell others what you can help with — one main skill keeps your profile clear.'
+    title: 'What can you offer?',
+    description: 'Tell others what you can help with so they can find and request you.'
   },
   {
     id: 'onboarding-need',
-    title: 'What are you looking for?',
-    description: "Tell us what services you'd like to find, and when you're generally available."
+    title: 'What do you need?',
+    description: "Tell us what you'd like to find and whether paid help, trades, or either works."
   },
   {
     id: 'onboarding-bio',
@@ -47,10 +53,17 @@ const { useStepper } = Stepperize.defineStepper(
 )
 
 const stepFields: Record<string, FieldPath<ProfileValues>[]> = {
+  'onboarding-intent': ['intent'],
   'onboarding-offer': ['skills'],
-  'onboarding-need': ['services', 'availability'],
-  'onboarding-bio': ['bio'],
+  'onboarding-need': ['services', 'paymentPreference', 'budgetNote'],
+  'onboarding-bio': ['availability', 'bio'],
   'onboarding-complete': []
+}
+
+const shouldShowStep = (stepId: string, intent: ProfileIntent) => {
+  if (stepId === 'onboarding-offer') return intent === 'offer' || intent === 'both'
+  if (stepId === 'onboarding-need') return intent === 'need' || intent === 'both'
+  return true
 }
 
 export type StepperType = ReturnType<typeof useStepper>
@@ -68,8 +81,17 @@ const OnboardingSplit = () => {
   const form = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
     mode: 'onTouched',
-    defaultValues: { skills: [], services: [], availability: '', bio: '' }
+    defaultValues: {
+      intent: 'both',
+      skills: [],
+      services: [],
+      paymentPreference: 'either',
+      budgetNote: '',
+      availability: '',
+      bio: ''
+    }
   })
+  const intent = useWatch({ control: form.control, name: 'intent' })
 
   const onSubmit = async (values: ProfileValues) => {
     setFormError(null)
@@ -109,25 +131,31 @@ const OnboardingSplit = () => {
       await form.handleSubmit(onSubmit)()
       return
     }
-    stepper.navigation.next()
+    const nextStep = allSteps.slice(currentIndex + 1).find(step => shouldShowStep(step.id, intent))
+    if (nextStep) {
+      stepper.navigation.goTo(nextStep.id)
+    }
+  }
+
+  const handleBack = () => {
+    setFormError(null)
+    const prevStep = allSteps.slice(0, currentIndex).reverse().find(step => shouldShowStep(step.id, intent))
+    if (prevStep) {
+      stepper.navigation.goTo(prevStep.id)
+    }
   }
 
   return (
     <Form {...form}>
       <Card className='bg-muted flex w-full flex-col-reverse overflow-hidden py-0 lg:min-h-145 lg:flex-row'>
-        {/* Left Panel */}
         <CardContent className='flex w-full flex-col justify-start p-6 lg:w-[42%] lg:p-10'>
-          {/* Back button */}
           <div className='min-h-5'>
-            {!stepper.state.isFirst && (
+            {currentIndex > 0 && (
               <Button
                 type='button'
                 variant='ghost'
                 className='gap-1 px-0!'
-                onClick={() => {
-                  setFormError(null)
-                  stepper.navigation.prev()
-                }}
+                onClick={handleBack}
               >
                 <ChevronLeftIcon className='size-4' />
                 Back
@@ -135,13 +163,11 @@ const OnboardingSplit = () => {
             )}
           </div>
 
-          {/* Title & Description */}
           <div className='flex flex-1 flex-col items-start justify-between gap-10 md:flex'>
             <div className='flex flex-col gap-3'>
               <h1 className='text-xl leading-tight font-bold tracking-tight md:text-4xl'>{currentStep.title}</h1>
               <p className='text-muted-foreground max-w-xs text-sm leading-relaxed'>{currentStep.description}</p>
             </div>
-            {/* Next / Finish button + step dots */}
             <div className='flex w-full flex-col gap-5'>
               <Button
                 type='button'
@@ -154,37 +180,36 @@ const OnboardingSplit = () => {
               >
                 {stepper.state.isLast ? 'Complete setup' : 'Next'}
               </Button>
-              {/* Step dots */}
               <div className='flex items-center justify-center gap-1.5'>
-                {allSteps.map((step, i) => (
-                  <button
-                    type='button'
-                    key={step.id}
-                    onClick={() => {
-                      setFormError(null)
-                      stepper.navigation.goTo(step.id)
-                    }}
-                    className={cn(
-                      'h-2 rounded-full transition-all duration-300',
-                      i === currentIndex ? 'bg-primary w-5' : 'bg-muted-foreground/30 w-2'
-                    )}
-                    aria-label={`Go to step ${i + 1}`}
-                  />
-                ))}
+                {allSteps.map((step, i) => {
+                  const isVisible = shouldShowStep(step.id, intent)
+                  return (
+                    <button
+                      type='button'
+                      key={step.id}
+                      onClick={() => {
+                        setFormError(null)
+                        if (isVisible) stepper.navigation.goTo(step.id)
+                      }}
+                      className={cn(
+                        'h-2 rounded-full transition-all duration-300',
+                        !isVisible && 'hidden',
+                        i === currentIndex ? 'bg-primary w-5' : 'bg-muted-foreground/30 w-2'
+                      )}
+                      aria-label={`Go to step ${i + 1}`}
+                    />
+                  )
+                })}
               </div>
             </div>
           </div>
         </CardContent>
 
-        {/* Right Panel */}
-        <div
-          className={cn(
-            'bg-background flex flex-1 items-start justify-center overflow-y-auto p-6 transition-colors duration-500 lg:p-10'
-          )}
-        >
+        <div className='bg-background flex flex-1 items-start justify-center overflow-y-auto p-6 transition-colors duration-500 lg:p-10'>
           <div className='flex w-full flex-col gap-4'>
             <FormError message={formError} onDismiss={() => setFormError(null)} />
             {stepper.flow.switch({
+              'onboarding-intent': () => <IntentStep />,
               'onboarding-offer': () => <OfferStep />,
               'onboarding-need': () => <NeedAvailabilityStep />,
               'onboarding-bio': () => <BioStep />,

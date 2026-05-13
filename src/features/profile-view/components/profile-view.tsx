@@ -86,6 +86,14 @@ export const ProfileView = ({ data, isSelf, category }: ProfileViewProps) => {
   const rating = Number(profile.rating)
   const categoryMeta = category ? CATEGORIES.find((c) => c.value === category) : undefined
   const accent = category ? categoryAccents[category] : 'from-primary/20 via-primary/8 to-transparent'
+  const intentLabel =
+    profile.intent === 'offer' ? 'Offering services' : profile.intent === 'need' ? 'Looking for help' : 'Offering and looking'
+  const paymentLabel =
+    profile.paymentPreference === 'paid'
+      ? 'Willing to pay'
+      : profile.paymentPreference === 'trade'
+        ? 'Prefers trade'
+        : 'Paid help or trade'
   const reviewAction = isSelf ? null : (
     <LeaveReviewModal
       profileId={profile.id}
@@ -132,6 +140,10 @@ export const ProfileView = ({ data, isSelf, category }: ProfileViewProps) => {
                     <CalendarClockIcon />
                     {profile.availability}
                   </Badge>
+                  <Badge variant='secondary' className='bg-background/55 font-normal'>
+                    <HeartHandshakeIcon />
+                    {intentLabel}
+                  </Badge>
                 </div>
                 <div>
                   <h1 className='text-3xl font-semibold tracking-tight text-balance md:text-4xl'>
@@ -155,8 +167,12 @@ export const ProfileView = ({ data, isSelf, category }: ProfileViewProps) => {
                 <p className='mt-1 text-xs text-muted-foreground'>{reviewCount} reviews</p>
               </div>
               <div className='rounded-lg border bg-background/65 p-3 backdrop-blur'>
-                <div className='font-heading text-2xl font-semibold'>{profile.skills.length}</div>
-                <p className='mt-1 text-xs text-muted-foreground'>skills offered</p>
+                <div className='font-heading text-2xl font-semibold'>
+                  {profile.intent === 'need' ? profile.services.length : profile.skills.length}
+                </div>
+                <p className='mt-1 text-xs text-muted-foreground'>
+                  {profile.intent === 'need' ? 'services needed' : 'skills offered'}
+                </p>
               </div>
             </div>
           </div>
@@ -165,27 +181,40 @@ export const ProfileView = ({ data, isSelf, category }: ProfileViewProps) => {
 
       <div className='grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start'>
         <div className='grid gap-5'>
-          <section className='rounded-xl border bg-card/85 p-5'>
-            <div className='flex flex-col gap-4'>
-              <SectionTitle
-                icon={HeartHandshakeIcon}
-                title='Can help with'
-                subtitle='Skills and strengths this member is offering.'
-              />
-              <TagList tags={profile.skills} />
-            </div>
-          </section>
+          {(profile.intent === 'offer' || profile.intent === 'both') && (
+            <section className='rounded-xl border bg-card/85 p-5'>
+              <div className='flex flex-col gap-4'>
+                <SectionTitle
+                  icon={HeartHandshakeIcon}
+                  title='Can help with'
+                  subtitle='Skills and strengths this member is offering.'
+                />
+                <TagList tags={profile.skills} />
+              </div>
+            </section>
+          )}
 
-          <section className='rounded-xl border bg-card/85 p-5'>
-            <div className='flex flex-col gap-4'>
-              <SectionTitle
-                icon={SearchIcon}
-                title='Looking for'
-                subtitle='Services this member would like to trade or request.'
-              />
-              <TagList tags={profile.services} />
-            </div>
-          </section>
+          {(profile.intent === 'need' || profile.intent === 'both') && (
+            <section className='rounded-xl border bg-card/85 p-5'>
+              <div className='flex flex-col gap-4'>
+                <SectionTitle
+                  icon={SearchIcon}
+                  title='Looking for'
+                  subtitle='Services this member would like to request.'
+                />
+                <TagList tags={profile.services} />
+                <div className='rounded-lg border bg-muted/45 p-3'>
+                  <p className='text-xs font-medium uppercase tracking-wide text-muted-foreground'>
+                    Payment preference
+                  </p>
+                  <p className='mt-1 text-sm font-medium'>
+                    {paymentLabel}
+                    {profile.budgetNote ? ` - ${profile.budgetNote}` : ''}
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
 
           <section className='rounded-xl border bg-card/85 p-5'>
             {!isSelf ? (
